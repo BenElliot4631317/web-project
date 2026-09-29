@@ -3,11 +3,13 @@
 import Navbar from "@/components/Navbar";
 import Button from "@/components/Button";
 import Input from "@/components/Input";
+import CustomLink from "@/components/Link";
 import Link from "next/link";
 import Notification from "@/components/Notification";
+import {useRouter} from "next/navigation";
 import {useState} from "react";
 
-export default function page() {
+export default function LoginPage() {
 
     const [form, setForm] = useState({
         username: "",
@@ -20,6 +22,8 @@ export default function page() {
     } | null>(null);
 
     const [notificationKey, setNotificationKey] = useState(0);
+
+    const router = useRouter();
 
     const showNotification = (
         message: string,
@@ -61,6 +65,11 @@ export default function page() {
 
             if(res.ok) {
                 showNotification(data?.message || "登陆成功", "success");
+                // 短暂展示成功通知后跳转首页，由服务端 Cookie 保持登录态
+                setTimeout(() => {
+                    router.push("/");
+                    router.refresh();
+                }, 1000);
             } else {
                 showNotification(data?.message || "登陆失败", "error");
             }
@@ -96,8 +105,8 @@ export default function page() {
                                 onChange={handleChange}
                             ></Input>
                             <div className="text-right mr-[8px] mt-[18px]">
-                                <Link href="/reset-password"
-                                      className="hover:underline underline-offset-3">忘记密码</Link>
+                                <CustomLink href="/reset-password"
+                                      className="hover:underline underline-offset-3">忘记密码</CustomLink>
                             </div>
                             <div className="flex row justify-center gap-[48px] mt-[18px]">
                                 <div>

@@ -1,6 +1,7 @@
-import {type} from "node:os";
 import {prisma} from "@/lib/prisma";
 import bcrypt from "bcrypt";
+import {createToken, TOKEN_COOKIE} from "@/lib/auth";
+import {cookies} from "next/headers";
 
 
 export async function POST(request: Request) {
@@ -75,6 +76,22 @@ export async function POST(request: Request) {
                 }
             );
         }
+
+        const token = await createToken({
+            id: user.id,
+            username: user.username,
+            role: user.role,
+        });
+
+        const cookieStore = await cookies();
+
+        cookieStore.set(TOKEN_COOKIE, token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 60 * 60 * 24 * 7,
+            path: "/",
+        });
 
         return Response.json(
             {

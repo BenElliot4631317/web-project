@@ -43,13 +43,13 @@ export default function Input({
                 value={value}
                 style={{ backgroundColor: bgColor }}
                 className={
-                    `w-full h-[48px] px-[24px] rounded-[16px] text-sm
+                    `w-full h-[48px] px-[8px] rounded-[10px] text-sm
           ${leftIcon ? "pl-[48px]" : "px-[24px]"} 
           focus:ring-1 
           focus:ring-[#EEA243] 
           focus:outline-none 
           focus:border-transparent transition 
-          ${bordered ? error ? "border border-red-500" : "border border-gray-300" : "border-none"}
+          ${bordered ? error ? "border border-red-500" : "border border-gray-400" : "border-none"}
           ${className}`
                 }
                 disabled={disabled}
