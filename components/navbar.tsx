@@ -38,7 +38,7 @@ function Navbar() {
     }
 
     return (
-        <div className="flex w-full h-auto px-[24px] py-[9px] bg-white border-b-[0.5px] border-[#8E8E93] justify-between">
+        <div className="flex w-full h-auto px-[24px] py-[9px] bg-white border-b-[0.5px] border-[#CACACA] justify-between">
             <div className="flex flex-row items-center">
                 <div className="bg-gray-500 w-[50px] h-[50px]"></div>
                 <div className="ml-[24px] text-[24px] font-normal">
