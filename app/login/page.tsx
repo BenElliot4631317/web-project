@@ -5,7 +5,7 @@ import Button from "@/components/Button";
 import Input from "@/components/Input";
 import CustomLink from "@/components/Link";
 import Link from "next/link";
-import Notification from "@/components/Notification";
+import Notification, {type NotificationType} from "@/components/Notification";
 import {useRouter} from "next/navigation";
 import {useState} from "react";
 
@@ -18,7 +18,7 @@ export default function LoginPage() {
 
     const [notice, setNotice] = useState<{
         message: string;
-        type: "success" | "error";
+        type: NotificationType;
     } | null>(null);
 
     const [notificationKey, setNotificationKey] = useState(0);
@@ -27,7 +27,7 @@ export default function LoginPage() {
 
     const showNotification = (
         message: string,
-        type: "success" | "error"
+        type: NotificationType
     )=> {
         setNotice({
             message,
@@ -63,15 +63,21 @@ export default function LoginPage() {
             );
             const data = await res.json();
 
+            // 优先使用后端返回的 type 渲染对应样式的通知，缺失时按状态码兜底
+            const type: NotificationType =
+                data?.type === "success" || data?.type === "info" || data?.type === "error"
+                    ? data.type
+                    : res.ok ? "success" : "error";
+
             if(res.ok) {
-                showNotification(data?.message || "登陆成功", "success");
+                showNotification(data?.message || "登陆成功", type);
                 // 短暂展示成功通知后跳转首页，由服务端 Cookie 保持登录态
                 setTimeout(() => {
                     router.push("/");
                     router.refresh();
                 }, 1000);
             } else {
-                showNotification(data?.message || "登陆失败", "error");
+                showNotification(data?.message || "登陆失败", type);
             }
 
             console.log(data);
@@ -82,7 +88,7 @@ export default function LoginPage() {
 
     return (
         <div>
-            <div>{notice && <Notification key={notificationKey} message={notice.message} type={notice.type}/>}</div>
+            <div>{notice && <Notification title="系统信息" key={notificationKey} message={notice.message} type={notice.type}/>}</div>
             <Navbar/>
             <div className="flex row w-full h-screen">
                 <div className="bg-[#d9d9d9] w-full h-full flex-1"></div>

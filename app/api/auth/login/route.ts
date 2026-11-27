@@ -14,6 +14,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     message: "请输入用户名和密码",
+                    type: "error",
                 },
                 {
                     status: 400,
@@ -28,6 +29,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     message: "数据格式错误",
+                    type: "error",
                 },
                 {
                     status: 400
@@ -54,6 +56,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     message: "用户不存在",
+                    type: "error",
                 },
                 {
                     status: 404
@@ -69,7 +72,8 @@ export async function POST(request: Request) {
         if (!passwordMatch) {
             return Response.json(
                 {
-                    message: "密码错误"
+                    message: "密码错误",
+                    type: "error"
                 },
                 {
                     status: 401
@@ -96,6 +100,7 @@ export async function POST(request: Request) {
         return Response.json(
             {
                 message: "登录成功",
+                type: "success",
                 user: {
                     id: user.id,
                     username: user.username,
@@ -112,7 +117,8 @@ export async function POST(request: Request) {
         console.error("Login Error:", error);
         return Response.json(
             {
-                message: "服务器错误"
+                message: "服务器错误",
+                type: "error"
             },
             {
                 status: 500

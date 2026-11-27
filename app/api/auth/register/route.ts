@@ -11,6 +11,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     message: "请填写完整信息",
+                    type: "error",
                 },
                 {
                     status: 400,
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     message: "数据格式错误",
+                    type: "error",
                 },
                 {
                     status: 400,
@@ -42,6 +44,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     message: "用户名至少3个字符",
+                    type: "error",
                 },
                 {
                     status: 400,
@@ -53,6 +56,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     message: "密码至少6个字符",
+                    type: "error",
                 },
                 {
                     status: 400,
@@ -65,6 +69,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     message: "邮箱格式不正确",
+                    type: "error",
                 },
                 {
                     status: 400,
@@ -77,6 +82,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     message: "电话号码格式不正确",
+                    type: "error",
                 },
                 {
                     status: 400,
@@ -103,6 +109,7 @@ export async function POST(request: Request) {
                 return Response.json(
                     {
                         message: "邮箱已经注册",
+                        type: "error",
                     },
                     {
                         status: 409,
@@ -112,7 +119,8 @@ export async function POST(request: Request) {
             if (existUser.username === cleanUsername) {
                 return Response.json(
                     {
-                        message: "用户名已经存在"
+                        message: "用户名已经存在",
+                        type: "error"
                     },
                     {
                         status: 409
@@ -136,6 +144,7 @@ export async function POST(request: Request) {
         return Response.json(
             {
                 message: "注册成功",
+                type: "success",
                 user: {
                     id: user.id,
                     email: user.email,
@@ -153,6 +162,7 @@ export async function POST(request: Request) {
         return Response.json(
             {
                 message: "服务器错误",
+                type: "error",
             },
             {
                 status: 500,

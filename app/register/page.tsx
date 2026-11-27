@@ -3,7 +3,7 @@
 import Navbar from "@/components/Navbar";
 import Button from "@/components/Button";
 import Input from "@/components/Input";
-import Notification from "@/components/Notification";
+import Notification, {type NotificationType} from "@/components/Notification";
 import React, {useState} from "react";
 
 function page() {
@@ -27,14 +27,14 @@ function page() {
 
     const [notice, setNotice] = useState<{
         message: string;
-        type: "success" | "error";
+        type: NotificationType;
     } | null>(null);
 
     const [notificationKey, setNotificationKey] = useState(0);
 
     const showNotification = (
         message: string,
-        type: "success" | "error"
+        type: NotificationType
     )=> {
         setNotice({
             message,
@@ -114,11 +114,13 @@ function page() {
 
         const data = await res.json().catch(() => null);
 
-        if (res.ok) {
-            showNotification(data?.message || "注册成功!", "success");
-        } else {
-            showNotification(data?.message || "注册失败!", "error");
-        }
+        // 优先使用后端返回的 type 渲染对应样式的通知，缺失时按状态码兜底
+        const type: NotificationType =
+            data?.type === "success" || data?.type === "info" || data?.type === "error"
+                ? data.type
+                : res.ok ? "success" : "error";
+
+        showNotification(data?.message || (res.ok ? "注册成功!" : "注册失败!"), type);
     };
 
     return (
